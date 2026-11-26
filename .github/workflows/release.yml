@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Tag matches plugin version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          plugin=$(grep -oP 'Version = "\K[^"]+' src/Plugin.cs)
+          project=$(grep -oP '<Version>\K[^<]+' AissMultiplayer.csproj)
+          echo "tag=$tag plugin=$plugin project=$project"
+          test "$tag" = "$plugin" && test "$tag" = "$project"
+      - name: Merge engine unit tests
+        working-directory: tests
+        run: dotnet run
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && exit 0
+          gh release create "$GITHUB_REF_NAME" --title "AissMultiplayer $GITHUB_REF_NAME" --generate-notes \
+            --verify-tag \
+            --notes "The mod DLL is built against the game's own assemblies, which cannot be redistributed, so it is attached by \`scripts/release.sh\` after this release is created. Install it to \`BepInEx/plugins/AissMultiplayer/\` (see README)."

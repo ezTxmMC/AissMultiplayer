@@ -4,6 +4,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <AssemblyName>AissMultiplayer</AssemblyName>
+    <Version>0.1.0</Version>
     <RootNamespace>AissMultiplayer</RootNamespace>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>

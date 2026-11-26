@@ -46,3 +46,10 @@ cd tests && dotnet run                                                      # me
 
 The scripted two-instance test mode is in `src/Testing` and is enabled with `--mp-test-host` or
 `--mp-test-join=ADDR`.
+
+## Releases
+
+`scripts/release.sh` builds against the local game install and tags `v<version>` from `src/Plugin.cs`. The
+GitHub workflow then checks that the tag matches the plugin version, runs the unit tests and creates the
+release. The script attaches `AissMultiplayer.dll` to it afterwards. The DLL cannot be built in CI because the
+game's assemblies cannot be redistributed.
