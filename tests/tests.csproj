@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/World/JsonPatch.cs" />
+    <Compile Include="../src/World/WorldCanon.cs" />
+    <Compile Include="../src/World/WorldRules.cs" />
+    <Compile Include="../src/World/WorldKeys.cs" />
+    <Compile Include="../src/World/WorldOwners.cs" />
+    <Compile Include="../src/World/SharedDoc.cs" />
+    <Compile Include="../src/World/SweepPlanner.cs" />
+    <Compile Include="../src/Merge/ItemMerge.cs" />
+    <Compile Include="../src/Merge/PurchaseCheck.cs" />
+    <Compile Include="../src/Commands/CommandArgs.cs" />
+    <Compile Include="../src/Commands/CommandQueue.cs" />
+    <Compile Include="../src/World/InventoryRevert.cs" />
+    <Compile Include="../src/Hardware/Incremental/HardwareIdentity.cs" />
+    <Compile Include="../src/Hardware/Incremental/HardwarePlan.cs" />
+    <Compile Include="../src/Hardware/Incremental/HardwareDiff.cs" />
+    <Compile Include="../src/World/FacilityXp.cs" />
+    <Compile Include="../src/World/SimulationSlices.cs" />
+    <Compile Include="../src/World/EconomySlicePlan.cs" />
+    <Compile Include="../src/Commands/CommandLease.cs" />
+    <Compile Include="../src/Hardware/Incremental/BoxMatch.cs" />
+    <Compile Include="../src/Hardware/Incremental/FrameBudget.cs" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+</Project>
